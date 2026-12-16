@@ -1,66 +1,79 @@
+
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
-func main(){
-	var i int
+type Book struct {
+	ID         string
+	Title      string
+	Author     string
+	IsBorrowed bool
+}
 
-	fmt.Println("Library")
-	fmt.Println("1. 2. 3. 4.")
+type Library struct {
+	Books map[string]Book
+}
 
-	fmt.Scan(&i)
-
-	switch i{
-	case 1:
-		var b string
-		fmt.Println("ID")
-		fmt.Scan(&b)
-		AddBook(b) id book
-	case 2:
-		BorrowBook() id book
-	case 3:
-		ReturnBook() ID Book
-	case 4:
-		ListAvailableBook() ID BOOK
-	default:
+func NewLibrary() *Library {
+	return &Library{
+		Books: make(map[string]Book),
 	}
 }
 
-book := Book(ID: " ", Title:" ",Author: " ", isBorrowed: true)
-type Book struct{
-	ID string
-	Title string
-	Author string
-	isBorrowed bool
-}
-
-type Library struct{
-	Books : make(map[string]Book),
-
-}
-
-fucn newLibrary(){
-
-}
-
-func (Library) AddBook(b Book) error{
-	if exists = l.book id exists{
-		return error
+func (l *Library) AddBook(b Book) error {
+	if _, exists := l.Books[b.ID]; exists {
+		return fmt.Errorf("book with ID %s already exists", b.ID)
 	}
 
-	if isBorrowed{
-		return error
+	l.Books[b.ID] = b
+	return nil
+}
+
+func (l *Library) BorrowBook(id string) error {
+	book, exists := l.Books[id]
+
+	if !exists {
+		return fmt.Errorf("book %s not found", id)
 	}
+
+	if book.IsBorrowed {
+		return errors.New("book is already borrowed")
+	}
+
+	book.IsBorrowed = true
+	l.Books[id] = book
+
+	return nil
 }
 
-func (Library) BorrowBook(book.ID) error{
-	
+func (l *Library) ReturnBook(id string) error {
+	book, exists := l.Books[id]
+
+	if !exists {
+		return fmt.Errorf("book %s not found", id)
+	}
+
+	if !book.IsBorrowed {
+		return errors.New("book is not borrowed")
+	}
+
+	book.IsBorrowed = false
+	l.Books[id] = book
+
+	return nil
 }
 
-func ReturnBook(book.ID){
+func (l *Library) ListAvailableBooks() []Book {
+	var available []Book
 
-}
+	for _, book := range l.Books {
+		if !book.IsBorrowed {
+			available = append(available, book)
+		}
+	}
 
-func ListAvailableBook(){
-
+	return available
 }
