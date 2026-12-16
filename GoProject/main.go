@@ -31,21 +31,30 @@ type Book struct{
 	ID string
 	Title string
 	Author string
-	isBorrowed boolean
+	isBorrowed bool
 }
 
 type Library struct{
-	a := map[string]Book
-
-}
-library := Library() -- map[string]
-
-func AddBook(book.ID){
+	Books : make(map[string]Book),
 
 }
 
-func BorrowBook(book.ID){
+fucn newLibrary(){
 
+}
+
+func (Library) AddBook(b Book) error{
+	if exists = l.book id exists{
+		return error
+	}
+
+	if isBorrowed{
+		return error
+	}
+}
+
+func (Library) BorrowBook(book.ID) error{
+	
 }
 
 func ReturnBook(book.ID){
