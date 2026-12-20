@@ -75,17 +75,15 @@ func (l *Library) ReturnBook(id string) error {
 }
 
 func (l *Library) ListAvailableBooks() []Book {
-	var available []Book
+    var available []Book
 
-	for _, book := range l.Books {
-		if !book.IsBorrowed{
-			available = append(available, book)
-		fmt.Printf("ID: %s | Title: %s | Author: %s\n",
-			book.ID, book.Title, book.Author)
-		}
-	}
+    for _, book := range l.Books {
+        if !book.IsBorrowed {
+            available = append(available, book)
+        }
+    }
 
-	return available
+    return available
 }
 
 func main(){
@@ -143,7 +141,18 @@ func main(){
 			l.ReturnBook(a)
 		
 		case 4:
-			l.ListAvailableBooks()
+			fmt.Println("\n--- Available Books ---")
+
+			books := l.ListAvailableBooks()
+
+			if len(books) == 0 {
+				fmt.Println("No available books.")
+			} else {
+				for _, book := range books {
+					fmt.Printf("ID: %s | Title: %s | Author: %s\n",
+						book.ID, book.Title, book.Author)
+				}
+			}
 		
 		default:
 			fmt.Println("Please choose listed ops")
