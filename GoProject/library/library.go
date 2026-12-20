@@ -5,7 +5,6 @@ import (
 	"fmt"
 )
 
-
 type Book struct {
 	ID         string
 	Title      string
@@ -27,9 +26,7 @@ func (l *Library) AddBook(b Book) error {
 	if _, exists := l.Books[b.ID]; exists {
 		return fmt.Errorf("book with ID %s already exists", b.ID)
 	} else {
-		
 
-		
 	}
 
 	l.Books[b.ID] = b
@@ -75,21 +72,21 @@ func (l *Library) ReturnBook(id string) error {
 }
 
 func (l *Library) ListAvailableBooks() []Book {
-    var available []Book
+	var available []Book
 
-    for _, book := range l.Books {
-        if !book.IsBorrowed {
-            available = append(available, book)
-        }
-    }
+	for _, book := range l.Books {
+		if !book.IsBorrowed {
+			available = append(available, book)
+		}
+	}
 
-    return available
+	return available
 }
 
-func main(){
+func main() {
 	l := NewLibrary()
-	for{
-		
+	for {
+
 		fmt.Println("Welcome to library")
 		fmt.Println("Choose operation: 1.AddBook  2.BorrowBook  3.Return Book  4.List books")
 
@@ -97,7 +94,7 @@ func main(){
 
 		fmt.Scan(&n)
 
-		switch n{
+		switch n {
 		case 1:
 			fmt.Println("Please enter ID")
 
@@ -126,20 +123,19 @@ func main(){
 			} else {
 				fmt.Println("Book successfully added!")
 			}
-		
-		
+
 		case 2:
 			fmt.Println("Please enter ID")
 			var a string
 			fmt.Scan(&a)
 			l.BorrowBook(a)
-		
+
 		case 3:
 			fmt.Println("Please enter ID")
 			var a string
 			fmt.Scan(&a)
 			l.ReturnBook(a)
-		
+
 		case 4:
 			fmt.Println("\n--- Available Books ---")
 
@@ -153,10 +149,9 @@ func main(){
 						book.ID, book.Title, book.Author)
 				}
 			}
-		
+
 		default:
 			fmt.Println("Please choose listed ops")
 		}
 	}
 }
-

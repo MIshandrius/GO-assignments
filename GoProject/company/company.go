@@ -2,35 +2,35 @@ package company
 
 import "fmt"
 
-type Employee interface{
+type Employee interface {
 	GetDetails() string
 }
 
-type FullTimeEmployee struct{
-	ID uin64
-	Name string
+type FullTimeEmployee struct {
+	ID     uint64
+	Name   string
 	Salary float64
 }
 
-type Company struct{
-	Employees map[uin64]Employee
+type Company struct {
+	Employees map[uint64]Employee
 }
 
-type PartTimeEmployee struct{
-	ID uin64
-	Name string
-	HourlyRate float64
+type PartTimeEmployee struct {
+	ID          uint64
+	Name        string
+	HourlyRate  float64
 	HoursWorked float64
 }
 
-func (e FullTimeEmployee) GetDetails() string{
+func (e FullTimeEmployee) GetDetails() string {
 	return fmt.Sprintf(
 		"Full-time Employee | ID: %d | Name: %s | Salary: %.2f",
 		e.ID, e.Name, e.Salary,
 	)
 }
 
-func (e PartTimeEmployee) GetDetails() string{
+func (e PartTimeEmployee) GetDetails() string {
 	salary := e.HourlyRate * e.HoursWorked
 
 	return fmt.Sprintf(
@@ -39,14 +39,14 @@ func (e PartTimeEmployee) GetDetails() string{
 	)
 }
 
-func NewCompany() *Company{
+func NewCompany() *Company {
 	return &Company{
-		Employees: make(map[uin64]Employee),
+		Employees: make(map[uint64]Employee),
 	}
 }
 
-func (c *Company) AddEmployee(id uin64, e Employee) error{
-	if _, exists := c.Employees[id]; exists{
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, exists := c.Employees[id]; exists {
 		return fmt.Errorf("Employee with ID %d already exists", id)
 	}
 
@@ -55,8 +55,13 @@ func (c *Company) AddEmployee(id uin64, e Employee) error{
 	return nil
 }
 
-func (c *Company) ListEmployees(){
-	for _, exists := range c.Employees{
+func (c *Company) ListEmployees() {
+	if len(c.Employees) == 0 {
+		fmt.Println("No employees found.")
+		return
+	}
+
+	for _, employee := range c.Employees {
 		fmt.Println(employee.GetDetails())
 	}
 }
